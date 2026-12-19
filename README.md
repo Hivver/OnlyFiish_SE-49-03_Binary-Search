@@ -62,3 +62,5 @@ Ketika ukuran data meningkat dari 100 menjadi 100.000, waktu eksekusi tidak melo
 - **Poin 9 (Analisis perbandingan):** Hubungkan langsung angka pada tabel (misalnya 0,000300ms vs. 0,001440ms di n=100.000) dengan teori O(n), overhead rekursi, serta fluktuasi pengukuran pada skala waktu yang sangat kecil.
 
 ## Referensi
+
+1. Amazon Products Dataset 2023 (Kaggle) — [kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products](https://kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products)
