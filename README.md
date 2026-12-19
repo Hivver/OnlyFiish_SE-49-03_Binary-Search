@@ -89,12 +89,6 @@ Ketika ukuran data meningkat dari 100 menjadi 100.000, waktu eksekusi tidak melo
 - Keduanya memiliki kompleksitas waktu yang sama pada average dan worst case, yaitu (n) (atau O(n)), dan best case (1).
 - Perbedaan praktisnya terletak pada memori dan overhead eksekusi: versi iteratif menggunakan ruang tambahan O(1) tanpa call stack, sedangkan versi rekursif menggunakan ruang call stack O(n) dan sedikit overhead pemanggilan fungsi yang tampak pada tren garis Worst Case Rekursif yang lebih tinggi.
 
-### 3. Cara Menempatkannya di Kerangka Laporan (README.md)
-
-- **Poin 6 (Screenshot aplikasi berjalan):** Tampilkan tampilan aplikasi saat benchmark berjalan (100 - 100.000 Data) dan jelaskan bahwa pengujian mengukur rata-rata waktu eksekusi (ms) untuk best case dan worst case kedua versi Binary Search.
-- **Poin 7 (Grafik running time):** Gunakan gambar grafik + tabel hasil uji ini sebagai bukti visual perbandingan antara Best Case dan Worst Case (Iteratif vs. Rekursif) pada rentang n=100 hingga 100.000.
-- **Poin 9 (Analisis perbandingan):** Hubungkan langsung angka pada tabel (misalnya 0,000300ms vs. 0,001440ms di n=100.000) dengan teori O(n), overhead rekursi, serta fluktuasi pengukuran pada skala waktu yang sangat kecil.
-
 ## Referensi
 
 1. Amazon Products Dataset 2023 (Kaggle) — [kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products](https://kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products)
