@@ -22,6 +22,38 @@ Permasalahan utama adalah Ketika volume data meningkat dari skala kecil ke skala
 
 Kelompok kami menggunakan algoritma binary search dalam tugas kami. Binary Search (pencarian biner) adalah algoritma pencarian pada data yang sudah terurut (sorted) dengan cara membagi ruang pencarian menjadi dua bagian secara berulang pada setiap langkah. Pada studi kasus dataset e-commerce dan ritel Amazon yang berjumlah lebih dari 100.000 data, Binary Search memungkinkan pencarian suatu record atau nilai kunci tertentu (seperti ID produk, kode item, atau harga yang sudah diurutkan) hanya dalam sekitar 2(100.000)17 langkah maksimum karena ruang pencarian selalu dibagi dua di setiap tahap. Dibandingkan memeriksa data satu per satu yang bisa mencapai ratusan ribu langkah, pendekatan berorde O(n) ini menjaga waktu pencarian tetap sangat cepat dan landai meskipun ukuran data Amazon terus bertambah besar. Selain itu, membandingkan versi iteratif dan rekursif dari Binary Search pada dataset berukuran besar ini membantu melihat perbedaan nyata antara efisiensi waktu O(n) dengan biaya tambahan pemakaian memori call stack pada rekursi serta kebutuhan pengurutan data terlebih dahulu sebelum pencarian dilakukan
 
+
+## Cara Instalasi dan Menjalankan Aplikasi
+ 
+Aplikasi ini hanya bisa dijalankan lewat **Live Server** atau lewat **link Vercel**.
+ 
+### Opsi 1: Lewat Link Vercel (tanpa instalasi)
+ 
+Buka aplikasi langsung di browser:
+ 
+[https://onlyfiishse-49-03binary-search-src.vercel.app/](https://onlyfiishse-49-03binary-search-src.vercel.app/)
+ 
+### Opsi 2: Lewat Live Server (lokal)
+ 
+1. Clone repository ini:
+ 
+   ```bash
+   git clone https://github.com/fashaap/OnlyFiish_SE-49-03_Binary-Search.git
+   ```
+ 
+2. Masuk ke folder project:
+ 
+   ```bash
+   cd OnlyFiish_SE-49-03_Binary-Search
+   ```
+ 
+3. Buka folder project di **Visual Studio Code**.
+4. Install ekstensi **Live Server** (oleh Ritwick Dey) dari tab Extensions.
+5. Buka folder `src`, klik kanan pada file `index.html`, lalu pilih **Open with Live Server**.
+6. Aplikasi akan terbuka otomatis di browser, biasanya di `http://127.0.0.1:5500`.
+ 
+> **Catatan:** Aplikasi tidak bisa dijalankan dengan membuka file `index.html` langsung (klik dua kali). Gunakan Live Server atau link Vercel di atas.
+
 ## Grafik Perbandingan Running Time
 <p align="center">
  <img src="screenshot/GRAFIK.png" alt="Grafik Perbandingan Running Time" width="600">
