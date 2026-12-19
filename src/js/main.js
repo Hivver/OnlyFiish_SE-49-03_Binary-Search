@@ -4,6 +4,7 @@ let halamanSekarang = 1;
 const barisPerHalaman = 20;
 let grafikBenchmark = null;
 let arahUrut = "asc";
+let cacheUrut = { key: null, arah: null, data: null };
 
 function bacaCSV() {
   return new Promise((resolve, reject) => {
@@ -59,6 +60,16 @@ function salinDataManual(sumber) {
   return hasil;
 }
 
+function ambilDataTerurut(key, arah) {
+  if (cacheUrut.data && cacheUrut.key === key && cacheUrut.arah === arah) {
+    return cacheUrut.data;
+  }
+  const data = salinDataManual(dataProduk);
+  selectionSort(data, key, arah);
+  cacheUrut = { key: key, arah: arah, data: data };
+  return data;
+}
+
 function perbaruiTombolUrut() {
   const btnAsc = document.getElementById("btnAsc");
   const btnDesc = document.getElementById("btnDesc");
@@ -111,8 +122,7 @@ function gantiHalaman(arah) {
 function perbaruiPratinjauTerurut() {
   if (dataProduk.length === 0) return;
   const key = document.getElementById("sortBy").value;
-  const dataTerurut = salinDataManual(dataProduk);
-  mergeSort(dataTerurut, key, 0, dataTerurut.length - 1, arahUrut);
+  const dataTerurut = ambilDataTerurut(key, arahUrut);
   halamanSekarang = 1;
   tampilkanPratinjau(dataTerurut);
 }
@@ -229,8 +239,7 @@ function jalankanPencarian() {
   const target = Number(rawTarget);
   if (rawTarget === "" || !Number.isFinite(target)) return alert("Masukkan target yang valid");
 
-  const dataTerurut = salinDataManual(dataProduk);
-  mergeSort(dataTerurut, key, 0, dataTerurut.length - 1, arahUrut);
+  const dataTerurut = ambilDataTerurut(key, arahUrut);
 
   const hasilUkur = ukurPencarian(dataTerurut, target, key, arahUrut);
   const indeksIter = hasilUkur.indeksIteratif;
@@ -264,7 +273,7 @@ function jalankanPencarian() {
 function jalankanBenchmark() {
   if (dataProduk.length === 0) return;
   const key = document.getElementById("sortBy").value;
-  const hasil = hitungBenchmark(dataProduk, key, arahUrut);
+  const hasil = hitungBenchmark(ambilDataTerurut(key, arahUrut), key, arahUrut);
 
   document.getElementById("tabelBenchmark").innerHTML = hasil.map(item => `
     <tr>
@@ -299,5 +308,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("btnBenchmark").disabled = false;
   } catch (err) {
     tampilkanStatus(err.message, "danger");
+    const tb = document.getElementById("tabelPratinjau");
+    if (tb) {
+      tb.innerHTML = `<tr><td colspan="5" class="text-center text-danger">${err.message}</td></tr>`;
+    }
   }
 });
