@@ -51,6 +51,17 @@ Buka aplikasi langsung di browser:
 4. Install ekstensi **Live Server** (oleh Ritwick Dey) dari tab Extensions.
 5. Buka folder `src`, klik kanan pada file `index.html`, lalu pilih **Open with Live Server**.
 6. Aplikasi akan terbuka otomatis di browser, biasanya di `http://127.0.0.1:5500`.
+
+### Struktur Folder
+```
+src/
+├── index.html
+├── js/
+│   ├── algoritma.js   (selection sort, binary search, benchmark)
+│   └── main.js        (tampilan, pemuatan data, grafik)
+└── data/
+    └── amazon_products.csv   (10.000 produk hasil sampling)
+```
  
 > **Catatan:** Aplikasi tidak bisa dijalankan dengan membuka file `index.html` langsung (klik dua kali). Gunakan Live Server atau link Vercel di atas.
 
