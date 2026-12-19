@@ -3,6 +3,7 @@ let dataPratinjau = [];
 let halamanSekarang = 1;
 const barisPerHalaman = 20;
 let grafikBenchmark = null;
+let arahUrut = "asc";
 
 function bacaCSV() {
   return new Promise((resolve, reject) => {
@@ -58,6 +59,26 @@ function salinDataManual(sumber) {
   return hasil;
 }
 
+function perbaruiTombolUrut() {
+  const btnAsc = document.getElementById("btnAsc");
+  const btnDesc = document.getElementById("btnDesc");
+  if (!btnAsc || !btnDesc) return;
+
+  btnAsc.classList.toggle("btn-primary", arahUrut === "asc");
+  btnAsc.classList.toggle("btn-outline-primary", arahUrut !== "asc");
+  btnAsc.classList.toggle("active", arahUrut === "asc");
+
+  btnDesc.classList.toggle("btn-primary", arahUrut === "desc");
+  btnDesc.classList.toggle("btn-outline-primary", arahUrut !== "desc");
+  btnDesc.classList.toggle("active", arahUrut === "desc");
+}
+
+function ubahArahUrut(arah) {
+  arahUrut = arah;
+  perbaruiTombolUrut();
+  perbaruiPratinjauTerurut();
+}
+
 function tampilkanPratinjau(produk) {
   dataPratinjau = produk;
   const tb = document.getElementById("tabelPratinjau");
@@ -91,12 +112,9 @@ function perbaruiPratinjauTerurut() {
   if (dataProduk.length === 0) return;
   const key = document.getElementById("sortBy").value;
   const dataTerurut = salinDataManual(dataProduk);
-  mergeSort(dataTerurut, key);
+  mergeSort(dataTerurut, key, 0, dataTerurut.length - 1, arahUrut);
   halamanSekarang = 1;
   tampilkanPratinjau(dataTerurut);
-
-  console.log(`Cek urutan berdasarkan: ${key}`);
-  console.table(dataTerurut.slice(0, 10).map(p => ({ price: p.price, stars: p.stars })));
 }
 
 function inisialisasiGrafik() {
@@ -183,52 +201,70 @@ function inisialisasiGrafik() {
   });
 }
 
+function renderDetailProduk(dataTerurut, indeks, target, key, labelAlgoritma) {
+  if (indeks < 0) {
+    return `Produk dengan nilai <strong>${target}</strong> pada kolom <code>${key}</code> <span class="text-danger">tidak ditemukan</span> (${labelAlgoritma}).`;
+  }
+
+  const p = dataTerurut[indeks];
+  const gambarHtml = p.imgUrl
+    ? `<img src="${p.imgUrl}" alt="${p.title}" class="img-thumbnail flex-shrink-0" style="width: 52px; height: 52px; object-fit: contain;" onerror="this.style.display='none'">`
+    : "";
+
+  return `
+    <div class="d-flex gap-2 align-items-start">
+      ${gambarHtml}
+      <div class="small text-muted" style="min-width: 0;">
+        <div class="fw-semibold text-dark text-truncate" title="${p.title}">${p.title}</div>
+        <div>Harga: <strong>${p.price}</strong> | Rating: <strong>${p.stars}</strong></div>
+        <div>Ulasan: <strong>${p.reviews}</strong> | Indeks: <strong>${indeks}</strong></div>
+      </div>
+    </div>`;
+}
+
 function jalankanPencarian() {
   if (dataProduk.length === 0) return alert("Data produk belum dimuat.");
   const key = document.getElementById("sortBy").value;
-  const target = Number(document.getElementById("targetInput").value);
-  if (!Number.isFinite(target)) return alert("Masukkan target yang valid");
+  const rawTarget = document.getElementById("inputTarget").value.trim();
+  const target = Number(rawTarget);
+  if (rawTarget === "" || !Number.isFinite(target)) return alert("Masukkan target yang valid");
 
   const dataTerurut = salinDataManual(dataProduk);
-  mergeSort(dataTerurut, key);
+  mergeSort(dataTerurut, key, 0, dataTerurut.length - 1, arahUrut);
 
-  const hasilUkur = ukurPencarian(dataTerurut, target, key);
+  const hasilUkur = ukurPencarian(dataTerurut, target, key, arahUrut);
   const indeksIter = hasilUkur.indeksIteratif;
   const indeksRek = hasilUkur.indeksRekursif;
 
-  const detail = document.getElementById("detailProduk");
-  if (indeksIter < 0) {
-    detail.innerHTML = `Produk dengan nilai <strong>${target}</strong> pada kolom <code>${key}</code> <span class="text-danger">tidak ditemukan</span>.`;
-    document.getElementById("statusIter").textContent = "Tidak ditemukan";
-  } else {
-    const p = dataTerurut[indeksIter];
-    const gambarHtml = p.imgUrl
-      ? `<img src="${p.imgUrl}" alt="${p.title}" class="img-thumbnail flex-shrink-0" style="width: 60px; height: 60px; object-fit: contain;" onerror="this.style.display='none'">`
-      : "";
-
-    detail.innerHTML = `
-      <div class="d-flex gap-2 align-items-start mt-1">
-        ${gambarHtml}
-        <div class="small text-muted" style="min-width: 0;">
-          <div class="fw-semibold text-dark text-truncate" title="${p.title}">${p.title}</div>
-          <div>Harga: <strong>${p.price}</strong> | Rating: <strong>${p.stars}</strong></div>
-          <div>Ulasan: <strong>${p.reviews}</strong> | Indeks: <strong>${indeksIter}</strong></div>
-        </div>
-      </div>`;
-    document.getElementById("statusIter").textContent = "Ditemukan";
-  }
-
+  document.getElementById("statusIter").textContent = indeksIter < 0 ? "Tidak ditemukan" : "Ditemukan";
   document.getElementById("statusRek").textContent = indeksRek < 0 ? "Tidak ditemukan" : "Ditemukan";
+  document.getElementById("indeksIter").textContent = indeksIter;
+  document.getElementById("indeksRek").textContent = indeksRek;
   document.getElementById("waktuIter").textContent = hasilUkur.waktuIteratif.toFixed(6);
   document.getElementById("waktuRek").textContent = hasilUkur.waktuRekursif.toFixed(6);
+
+  document.getElementById("detailProdukIter").innerHTML = renderDetailProduk(
+    dataTerurut,
+    indeksIter,
+    target,
+    key,
+    "Iteratif"
+  );
+  document.getElementById("detailProdukRek").innerHTML = renderDetailProduk(
+    dataTerurut,
+    indeksRek,
+    target,
+    key,
+    "Rekursif"
+  );
+
   document.getElementById("belumData").classList.add("d-none");
   document.getElementById("hasilContainer").classList.remove("d-none");
 }
-
 function jalankanBenchmark() {
   if (dataProduk.length === 0) return;
   const key = document.getElementById("sortBy").value;
-  const hasil = hitungBenchmark(dataProduk, key);
+  const hasil = hitungBenchmark(dataProduk, key, arahUrut);
 
   document.getElementById("tabelBenchmark").innerHTML = hasil.map(item => `
     <tr>
@@ -250,6 +286,7 @@ function jalankanBenchmark() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   try {
+    perbaruiTombolUrut();
     inisialisasiGrafik();
     dataProduk = await bacaCSV();
     if (dataProduk.length === 0) {
@@ -264,5 +301,3 @@ document.addEventListener("DOMContentLoaded", async () => {
     tampilkanStatus(err.message, "danger");
   }
 });
-
-console.table(dataPratinjau.slice(0, 10).map(p => ({ price: p.price, stars: p.stars })));

@@ -27,20 +27,29 @@
 
             <div class="row g-2 mb-2">
               <div class="col-6">
-                <label class="form-label small mb-1">Urutkan berdasarkan</label>
+                <label for="sortBy" class="form-label small mb-1">Urutkan berdasarkan</label>
                 <select id="sortBy" class="form-select form-select-sm">
                   <option value="price">Harga (price)</option>
                   <option value="stars">Rating (stars)</option>
+                  <option value="reviews">Ulasan (reviews)</option>
                 </select>
               </div>
               <div class="col-6">
-                <label class="form-label small mb-1">Nilai target</label>
-                <input id="targetInput" class="form-control form-control-sm" type="number" step="any"
-                  placeholder="Masukkan nilai">
+                <label for="inputTarget" class="form-label small mb-1">Nilai Target</label>
+                <input type="number" step="any" id="inputTarget" class="form-control form-control-sm" placeholder="Target...">
               </div>
             </div>
 
-            <button class="btn btn-primary btn-sm w-100" onclick="jalankanPencarian()">
+            <div class="btn-group btn-group-sm w-100 mb-2" role="group" aria-label="Arah urutan">
+              <button type="button" id="btnAsc" class="btn btn-outline-primary active" onclick="ubahArahUrut('asc')">
+                Ascending
+              </button>
+              <button type="button" id="btnDesc" class="btn btn-outline-primary" onclick="ubahArahUrut('desc')">
+                Descending
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-sm w-100" onclick="jalankanPencarian()">
               Cari Produk
             </button>
           </div>
@@ -56,15 +65,18 @@
                 <div class="col-6">
                   <strong class="text-success d-block">Binary Search Iteratif</strong>
                   <div>Status: <span id="statusIter">-</span></div>
+                  <div>Indeks: <span id="indeksIter">-</span></div>
                   <div>Waktu: <span id="waktuIter">-</span> ms</div>
+                  <div id="detailProdukIter" class="mt-2 pt-2 border-top text-muted"></div>
                 </div>
                 <div class="col-6">
                   <strong class="text-primary d-block">Binary Search Rekursif</strong>
                   <div>Status: <span id="statusRek">-</span></div>
+                  <div>Indeks: <span id="indeksRek">-</span></div>
                   <div>Waktu: <span id="waktuRek">-</span> ms</div>
+                  <div id="detailProdukRek" class="mt-2 pt-2 border-top text-muted"></div>
                 </div>
               </div>
-              <div id="detailProduk" class="mt-2 pt-2 border-top small text-muted"></div>
             </div>
             <div id="belumData" class="text-center text-muted small py-2">Masukkan target untuk melihat hasil.</div>
           </div>
@@ -72,7 +84,7 @@
       </div>
     </div>
 
-<!-- Pratinjau Dataset -->
+    <!-- Pratinjau Dataset -->
     <div class="row mb-3">
       <div class="col-12">
         <div class="card shadow-sm">
