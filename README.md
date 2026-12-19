@@ -23,7 +23,7 @@ Permasalahan utama adalah Ketika volume data meningkat dari skala kecil ke skala
 Kelompok kami menggunakan algoritma binary search dalam tugas kami. Binary Search (pencarian biner) adalah algoritma pencarian pada data yang sudah terurut (sorted) dengan cara membagi ruang pencarian menjadi dua bagian secara berulang pada setiap langkah. Pada studi kasus dataset e-commerce dan ritel Amazon yang berjumlah lebih dari 100.000 data, Binary Search memungkinkan pencarian suatu record atau nilai kunci tertentu (seperti ID produk, kode item, atau harga yang sudah diurutkan) hanya dalam sekitar 2(100.000)17 langkah maksimum karena ruang pencarian selalu dibagi dua di setiap tahap. Dibandingkan memeriksa data satu per satu yang bisa mencapai ratusan ribu langkah, pendekatan berorde O(n) ini menjaga waktu pencarian tetap sangat cepat dan landai meskipun ukuran data Amazon terus bertambah besar. Selain itu, membandingkan versi iteratif dan rekursif dari Binary Search pada dataset berukuran besar ini membantu melihat perbedaan nyata antara efisiensi waktu O(n) dengan biaya tambahan pemakaian memori call stack pada rekursi serta kebutuhan pengurutan data terlebih dahulu sebelum pencarian dilakukan
 
 
-## Cara Instalasi dan Menjalankan Aplikasi
+## Cara Instalasi dan Menjalankan
  
 Aplikasi ini hanya bisa dijalankan lewat **Live Server** atau lewat **link Vercel**.
  
