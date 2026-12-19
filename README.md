@@ -9,7 +9,7 @@
 | No | Nama | NIM |
 |----|------|-----|
 | 1 | Muhammad Kaysan Ahyan | 103022500004 |
-| 2 | Hafidz Muhammad Husna Arrosyid | 103022530011 |
+| 2 | Hafizh Muhammad Husna Arrosyid | 103022530011 |
 | 3 | Fasha Azhi Putra | 103022530020 |
 
 ## Deskripsi Studi Kasus
