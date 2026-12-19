@@ -1,4 +1,14 @@
 # Studi Kasus Algoritma Pengurutan dan Binary Search
+ 
+**Kelompok:** OnlyFish
+ 
+**Anggota:**
+ 
+| No | Nama | NIM |
+|----|------|-----|
+| 1 | Muhammad Kaysan Ahyan | 103022500004 |
+| 2 | Hafidz Muhammad Husna Arrosyid | 103022530011 |
+| 3 | Ahmad Pasha Hidayat | 103022530020 |
 
 ## Deskripsi Studi Kasus
 
