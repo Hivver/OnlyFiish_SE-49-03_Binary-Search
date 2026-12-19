@@ -23,7 +23,7 @@ Kelompok kami menggunakan algoritma binary search dalam tugas kami. Binary Searc
 
 ## Grafik Perbandingan Running Time
 
-![Grafik Perbandingan Running Time](screenshot/GRAFIK.png)
+<img src="screenshot/GRAFIK.png" alt="Grafik Perbandingan Running Time" width="600">
 
 ## Hasil Analisis Kelas Algoritma
 
